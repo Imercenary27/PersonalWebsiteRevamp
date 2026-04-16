@@ -1,74 +1,65 @@
-// src/components/Projects.js
 import React from 'react';
+import { FaGithub } from 'react-icons/fa';
+import { FiExternalLink } from 'react-icons/fi';
 import './Projects.css';
 
-const Projects = () => {
-  const projects = [
-    {
-      id: 1,
-      title: "Project 1",
-      description: "Description of project 1",
-      image: "/path-to-image1.jpg",
-      technologies: ["React", "Node.js", "MongoDB"],
-      link: "https://github.com/yourusername/project1"
-    },
-    {
-        id: 1,
-        title: "Project 1",
-        description: "Description of project 1",
-        image: "/path-to-image1.jpg",
-        technologies: ["React", "Node.js", "MongoDB"],
-        link: "https://github.com/yourusername/project1"
-      },
-      {
-        id: 1,
-        title: "Project 1",
-        description: "Description of project 1",
-        image: "/path-to-image1.jpg",
-        technologies: ["React", "Node.js", "MongoDB"],
-        link: "https://github.com/yourusername/project1"
-      },
-      {
-        id: 1,
-        title: "Project 1",
-        description: "Description of project 1",
-        image: "/path-to-image1.jpg",
-        technologies: ["React", "Node.js", "MongoDB"],
-        link: "https://github.com/yourusername/project1"
-      },
-      {
-        id: 1,
-        title: "Project 1",
-        description: "Description of project 1",
-        image: "/path-to-image1.jpg",
-        technologies: ["React", "Node.js", "MongoDB"],
-        link: "https://github.com/yourusername/project1"
-      },
-    // Add more projects as needed
-  ];
+const projects = [
+  {
+    id: 1,
+    title: 'AI Interview Coach',
+    description: 'A responsive coaching app that gives structured interview simulations and smart feedback loops.',
+    technologies: ['React', 'Node.js', 'OpenAI API'],
+    github: 'https://github.com/Imercenary27',
+    live: '#'
+  },
+  {
+    id: 2,
+    title: 'Portfolio Analytics Dashboard',
+    description: 'A clean KPI dashboard with real-time filtering and beautiful data storytelling for stakeholders.',
+    technologies: ['React', 'Chart.js', 'Express'],
+    github: 'https://github.com/Imercenary27',
+    live: '#'
+  },
+  {
+    id: 3,
+    title: 'Campus Placement Portal',
+    description: 'A full-stack platform to streamline applications, interview tracking, and recruiter collaboration.',
+    technologies: ['MongoDB', 'React', 'Node.js'],
+    github: 'https://github.com/Imercenary27',
+    live: '#'
+  }
+];
 
+const Projects = () => {
   return (
     <div className="projects-container">
-      <h1 className="projects-title">My Projects</h1>
+      <div className="section-heading">
+        <p className="eyebrow">Featured Work</p>
+        <h2>Projects</h2>
+      </div>
       <div className="projects-grid">
         {projects.map((project) => (
-          <div key={project.id} className="project-card">
-            <div className="project-image">
-              <img src={project.image} alt={project.title} />
-            </div>
-            <div className="project-info">
+          <article key={project.id} className="project-card">
+            <div className="project-content">
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <div className="project-tech">
-                {project.technologies.map((tech, index) => (
-                  <span key={index} className="tech-tag">{tech}</span>
+                {project.technologies.map((tech) => (
+                  <span key={tech} className="tech-tag">
+                    {tech}
+                  </span>
                 ))}
               </div>
-              <a href={project.link} className="project-link" target="_blank" rel="noopener noreferrer">
-                View Project
+            </div>
+            <div className="project-links">
+              <a href={project.github} target="_blank" rel="noreferrer" className="project-link muted-link">
+                <FaGithub /> Code
+              </a>
+              <a href={project.live} className="project-link accent-link">
+                <FiExternalLink /> Live
               </a>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>

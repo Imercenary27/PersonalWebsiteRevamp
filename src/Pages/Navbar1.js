@@ -1,57 +1,44 @@
-import React, { useState, useEffect } from 'react';
-import { FaHome, FaEnvelope, FaProjectDiagram, FaSearchMinus } from 'react-icons/fa';
+import React, { useEffect, useState } from 'react';
+import { FaHome, FaEnvelope, FaProjectDiagram } from 'react-icons/fa';
+import { HiSparkles } from 'react-icons/hi2';
 import './Navbar.css';
 
+const navItems = [
+  { href: '#home', label: 'Home', icon: <FaHome className="nav-icon" /> },
+  { href: '#projects', label: 'Projects', icon: <FaProjectDiagram className="nav-icon" /> },
+  { href: '#contact', label: 'Contact', icon: <FaEnvelope className="nav-icon" /> }
+];
+
 const Navbar1 = () => {
-    const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            const offset = window.scrollY;
-            if (offset > 50) {
-                setScrolled(true);
-            } else {
-                setScrolled(false);
-            }
-        };
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener('scroll', handleScroll);
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
-    return (
-        <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-            <div className="nav-brand">
-                <span className="brand-text">Rajat Amate</span>
-            </div>
-            <ul className="nav-links">
-                <li>
-                    <a href="#home" className="nav-link">
-                        <FaHome className="nav-icon" />
-                        <span>Home</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#contact" className="nav-link">
-                        <FaEnvelope className="nav-icon" />
-                        <span>Contact</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#projects" className="nav-link">
-                        <FaProjectDiagram className="nav-icon" />
-                        <span>Projects</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="#findme" className="nav-link">
-                        <FaSearchMinus className="nav-icon" />
-                        <span>Find Me</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    );
+  return (
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <a href="#home" className="brand-link">
+        <span className="brand-chip">
+          <HiSparkles />
+        </span>
+        <span className="brand-text">Rajat Amate</span>
+      </a>
+      <ul className="nav-links">
+        {navItems.map((item) => (
+          <li key={item.href}>
+            <a href={item.href} className="nav-link">
+              {item.icon}
+              <span>{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
 };
 
 export default Navbar1;
