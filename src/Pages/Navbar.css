@@ -1,71 +1,88 @@
-/* Navbar Styles */
 .navbar {
-  background-color: rgba(26, 26, 26, 0.95);
-  padding: 1rem 2rem;
   position: fixed;
-  width: 100%;
-  top: 0;
-  z-index: 1000;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1120px, calc(100% - 2rem));
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
+  justify-content: space-between;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  transition: all 0.25s ease;
 }
 
 .navbar.scrolled {
-  padding: 0.8rem 2rem;
-  background-color: rgba(156, 149, 149, 0.962);
+  top: 0.55rem;
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.4);
 }
 
-.nav-brand {
-  display: flex;
+.brand-link {
+  display: inline-flex;
   align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.brand-chip {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-grid;
+  place-items: center;
+  color: #0f172a;
+  background: linear-gradient(135deg, #e2e8f0, #94a3b8);
 }
 
 .brand-text {
-  color: #ffffff;
-  font-size: 1.5rem;
-  font-weight: bold;
+  color: #f8fafc;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .nav-links {
+  margin: 0;
+  padding: 0;
   list-style: none;
   display: flex;
-  gap: 2rem; /* Adjust spacing between links */
+  align-items: center;
+  gap: 0.35rem;
 }
 
 .nav-link {
-  color: #ffffff;
   text-decoration: none;
-  font-size: 1rem;
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  transition: all 0.2s ease;
 }
 
 .nav-link:hover {
-  color: #4a90e2; /* Hover color */
+  color: #f8fafc;
+  background: rgba(148, 163, 184, 0.18);
 }
 
-/* Fix for Overflow Issues */
-.navbar {
-  box-sizing: border-box; /* Ensures padding and borders are included in width */
+.nav-icon {
+  font-size: 0.85rem;
 }
 
-.nav-links {
-  flex-wrap: wrap; /* Allows links to wrap on smaller screens */
-}
-
-/* Media Query for Smaller Screens */
 @media (max-width: 768px) {
   .navbar {
-    padding: 1rem; /* Reduce padding for smaller screens */
-    justify-content: center; /* Center-align navbar items */
-    flex-direction: column; /* Stack items vertically */
-    gap: unset; /* Remove unnecessary gaps */
-    overflow-x: hidden; /* Prevent horizontal scrolling */
-    text-align: center; /* Align text centrally */
-    width: auto; /* Ensure it doesn't exceed screen width */
-    box-shadow: none; /* Simplify design for mobile */
-    background-color: rgba(26,26,26,.90); 
-}
+    flex-direction: column;
+    gap: 0.55rem;
+    top: 0.65rem;
+  }
+
+  .nav-link span {
+    font-size: 0.9rem;
+  }
 }
